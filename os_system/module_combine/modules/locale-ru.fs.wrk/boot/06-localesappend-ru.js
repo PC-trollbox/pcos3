@@ -578,5 +578,20 @@ modules.locales.ru = {
 	"ISSUER_PRIVATE_FIELD": "Закрытый ключ доверяющего: ",
 	"GENERATE_TRUST": "Сгенерировать доверие",
 	"ENTIRE_PROGRAM_FIELD": "Полный код программы: ",
-	"EMBED_AUTHORITY_BOX": "Встроить центр доверия программе"
+	"EMBED_AUTHORITY_BOX": "Встроить центр доверия программе",
+	"USEFUL_PROGRAMS_TITLE": "Полезные программы",
+	"SIMPLE_STOPWATCH_SUB": "Простой секундомер",
+	"COUNT_MILLIS_OPTION": "Считать миллисекунды",
+	"FREEZEFRAME_BTN": "Стоп-кадр!",
+	"SIMPLE_TIMER_SUB": "Простой таймер",
+	"LOWER_BOUND_FIELD": "Низшее число: ",
+	"UPPER_BOUND_FIELD": "Высшее число: ",
+	"SECURE_RNG_OPTION": "Менее предсказуемые алгоритмы",
+	"COUNTDOWN_SUB": "Отсчёт до даты",
+	"PAST_EVENT_BOX": "Произошло в прошлом",
+	"BASE_CONVERTER_SUB": "Системы счисления",
+	"NUMBER_INPUT_FIELD": "Число: ",
+	"ORIGINAL_BASE_FIELD": "Основание оригинала: ",
+	"NEW_BASE_FIELD": "Новое основанее: ",
+	"CONVERT_BASE_BTN": "Перевести число"
 };

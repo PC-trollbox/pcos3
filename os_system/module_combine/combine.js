@@ -40,9 +40,9 @@ let specialOrdering = { // keys must always be the first module loaded.
 };
 let criticalModules = [ "bootable", "core", "crypto-fs", "ipc-fs", "keys", "network", "sfsp", "sysadmin", "terminal", "tweetnacl" ];
 let archivedModules = [
-	"arcadeBreakout", "blogBrowser", "bootable", "calculator", "core", "crypto-fs", "crypto-tools", "ipc-fs", "installer-modules", "installer", "keys",
-	"legacy-terminal", "locale-en", "locale-ru", "multimedia", "network", "pcos-icons", "pcos-sounds", "pcos-wallpapers", "sfsp", "simple-games",
-	"sysadmin", "terminal-disks", "terminal-network", "terminal-users", "terminal", "tweetnacl", "xterm"
+	"blogBrowser", "bootable", "calculator", "core", "crypto-fs", "crypto-tools", "ipc-fs", "installer-modules", "installer", "keys", "locale-en",
+	"locale-ru", "multimedia", "network", "pcos-icons", "pcos-sounds", "pcos-wallpapers", "sfsp", "sysadmin", "terminal-disks", "terminal-network",
+	"terminal-users", "terminal", "tweetnacl", "xterm"
 ];
 let moduleFriendlyNames = {
 	"arcadeBreakout": "lrn:BREAKOUT_MODULE_NAME",
@@ -73,6 +73,7 @@ let moduleFriendlyNames = {
 	"terminal-users": "lrn:TERMUSER_MODULE_NAME",
 	"terminal": "lrn:REAL_TERMINAL_NAME",
 	"tweetnacl": "lrn:TWNACL_MODULE_NAME",
+	"useful": "lrn:USEFUL_PROGRAMS_TITLE",
 	"xterm": "lrn:XTERM_MODULE_NAME"
 }
 let getModuleOrder = module => specialOrdering[module]?.toString().padStart(2, "0") || "50";
