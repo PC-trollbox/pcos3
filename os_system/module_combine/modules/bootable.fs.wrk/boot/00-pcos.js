@@ -1,6 +1,6 @@
 // @pcos-app-mode native
-const pcos_version = "1644";
-const build_time = 1798384251521;
+const pcos_version = "1645";
+const build_time = 1798385815343;
  
 let modules = {
 	core: coreExports,

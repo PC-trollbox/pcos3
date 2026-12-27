@@ -38,6 +38,7 @@ function setupTokens() {
 					this._tokens[token].privileges.splice(this._tokens[token].privileges.indexOf(className), 1);
 					this._tokens[token].privileges.push(...modules.tokens.classification[className]);
 				}
+			this._tokens[token].privileges = Array.from(new Set(this._tokens[token].privileges));
 		},
 		halfInitialize: async function(token, user) {
 			this._tokens[token].user = user;
