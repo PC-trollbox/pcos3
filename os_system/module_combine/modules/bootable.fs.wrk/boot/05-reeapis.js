@@ -958,23 +958,6 @@ function reeAPIs() {
 					if (!privileges.includes("SET_DEFAULT_SYSTEM")) throw new Error("UNAUTHORIZED_ACTION");
 					modules.defaultSystem = arg;
 				},
-				usedRAM: async function() {
-					if (!privileges.includes("GET_SYSTEM_RESOURCES")) throw new Error("UNAUTHORIZED_ACTION");
-					try {
-						let mem = performance.memory;
-						return {
-							total: mem.jsHeapSizeLimit,
-							used: mem.usedJSHeapSize,
-							free: mem.jsHeapSizeLimit - mem.usedJSHeapSize
-						}
-					} catch {}
-					let mem = await performance.measureUserAgentSpecificMemory();
-					return {
-						total: Infinity,
-						used: mem.bytes,
-						free: Infinity
-					}
-				},
 				checkBootMode: async function() {
 					if (!privileges.includes("GET_BOOT_MODE")) throw new Error("UNAUTHORIZED_ACTION");
 					return modules.core.bootMode || "normal";

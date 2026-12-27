@@ -27,9 +27,9 @@ let onClose = () => availableAPIs.terminate();
 			createAccount: {
 				/*password: "password",
 				darkMode: true,
-				create: true,*/
+				create: true,
 				username: "root",
-				lockUsername: true,
+				lockUsername: true,*/
 				onlyOnNewInstall: true
 			},
 			appHarden: {
@@ -344,7 +344,6 @@ Used libraries:
 						path: "target/etc/security",
 						newPermissions: ""
 					});
-					await availableAPIs.fs_mkdir({ path: "target/root" });
 					await availableAPIs.fs_mkdir({ path: "target/home" });
 				} catch {}
 				button.hidden = false;
@@ -403,10 +402,10 @@ Used libraries:
 				button.onclick = async function() {
 					let username = useraccountname.value;
 					let password = useraccountpassword.value;
-					if (!username && !canSkip) return;
+					if (!username && !canSkip) return htmlAlert(await availableAPIs.lookupLocale("USERNAME_PROMPT"));
 					if (username.includes("/")) return;
 					if (!password && !canSkip) return htmlAlert(await availableAPIs.lookupLocale("PASSWORD_INPUT_ALERT"));
-					let homedir = username == "root" ? ("target/root") : ("target/home/" + username);
+					let homedir = "target/home/" + username;
 					let darkModeChecked = darkmode.checked;
 					content.innerHTML = "";
 					button.hidden = true;
@@ -633,7 +632,8 @@ Used libraries:
 									],
 									groups: [ username, "users" ],
 									homeDirectory: "system" + homedir.slice(6),
-									blankPrivileges: false
+									blankPrivileges: true,
+									additionalPrivilegeSet: ["VPRIVILEGE_UI", "VPRIVILEGE_CONNECTION", "VPRIVILEGE_FS_READ", "VPRIVILEGE_FS_WRITE", "VPRIVILEGE_TASKS", "VPRIVILEGE_DATA", "VPRIVILEGE_BYPASS", "VPRIVILEGE_GLOBAL_NET", "VPRIVILEGE_DISK_LOWLEVEL", "VPRIVILEGE_NET_LOWLEVEL", "VPRIVILEGE_CODE_LOWLEVEL", "VPRIVILEGE_SENSITIVE_DATA", "VPRIVILEGE_GLOBAL_ACTIONS"]
 								}
 							});
 							await availableAPIs.setSystemMount(currentMount);

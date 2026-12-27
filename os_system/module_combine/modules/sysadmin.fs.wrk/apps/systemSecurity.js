@@ -60,7 +60,8 @@
 					groups: [username],
 					homeDirectory: await availableAPIs.getSystemMount() + "/home/" + username,
 					securityChecks: [],
-					blankPrivileges: false
+					blankPrivileges: true,
+					additionalPrivilegeSet: ["VPRIVILEGE_UI", "VPRIVILEGE_CONNECTION", "VPRIVILEGE_FS_READ", "VPRIVILEGE_FS_WRITE", "VPRIVILEGE_TASKS", "VPRIVILEGE_DATA"]
 				};
 				await availableAPIs.setUserInfo({ desiredUser: username, info: userData });
 			}
